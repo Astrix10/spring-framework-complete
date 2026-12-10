@@ -1,15 +1,15 @@
-# Chapter 01 — Spring Framework Core and IoC Container
+# Chapter 07 — Spring JDBC and Transaction Management
 
-**Stage:** Core framework  
+**Stage:** Data access  
 **Prerequisites:** Complete the previous roadmap stages unless a topic is explicitly optional.
 
-Master the IoC container, bean creation and lifecycle, dependency injection, configuration metadata, application contexts, events, resources, conversion, validation, and SpEL.
+Use Spring JDBC abstractions and understand declarative transactions, transaction managers, propagation, isolation, rollback rules, and resource management.
 
 ## Learning objectives
-- [ ] Explain IoC, DI, BeanFactory, ApplicationContext, and the bean-definition model.
-- [ ] Configure beans using component scanning, stereotypes, Java configuration, and explicit bean methods.
-- [ ] Reason about constructors, qualifiers, primary candidates, optional dependencies, scopes, and lifecycle callbacks.
-- [ ] Use environment properties, profiles, events, resources, type conversion, validation, and SpEL responsibly.
+- [ ] Use JdbcClient/JdbcTemplate and prepared parameters safely.
+- [ ] Explain transaction boundaries, propagation, isolation, and rollback behaviour.
+- [ ] Recognize proxy-based transaction limits and self-invocation issues.
+- [ ] Choose between JDBC, JPA, and reactive data access.
 
 ## Study order
 1. Read [theory](theory.md).
@@ -24,26 +24,21 @@ Master the IoC container, bean creation and lifecycle, dependency injection, con
 Read the [deep dive](deep-dive.md) for transaction interceptor flow, propagation, rollback rules, and connection-pool boundaries.
 
 ## Topic map
-- IoC and dependency injection: constructor, setter, and field injection trade-offs
-- BeanFactory, ApplicationContext, BeanDefinition, BeanFactoryPostProcessor, BeanPostProcessor
-- Component scanning: @Component, @Service, @Repository, @Controller, @Configuration
-- Java config: @Configuration, @Bean, @Import, @ImportResource, conditional registration
-- Dependency resolution: constructor selection, @Primary, @Qualifier, ObjectProvider, Optional, collections
-- Bean scopes: singleton, prototype, request, session, application, websocket, custom scopes
-- Lifecycle: instantiation, dependency population, aware callbacks, post-processors, init, destruction
-- Circular dependencies, lazy initialization, FactoryBean, scoped proxies
-- Environment, PropertySource, @Value, @ConfigurationProperties, profiles
-- Application events, listeners, publication ordering, asynchronous listeners
-- Resource abstraction, ResourceLoader, i18n MessageSource
-- Type conversion, Formatter, DataBinder, validation, SpEL
-- ApplicationContext hierarchy and startup/shutdown events
+- DataSource, connection pools, JdbcClient, JdbcTemplate, NamedParameterJdbcTemplate
+- RowMapper, ResultSetExtractor, batch updates, generated keys and SQL exceptions
+- DAO/repository patterns, SQL parameterization and resource lifecycle
+- PlatformTransactionManager and TransactionDefinition
+- @Transactional propagation: REQUIRED, REQUIRES_NEW, SUPPORTS, NOT_SUPPORTED, MANDATORY, NEVER, NESTED
+- Isolation: READ_UNCOMMITTED, READ_COMMITTED, REPEATABLE_READ, SERIALIZABLE
+- Rollback rules, checked versus unchecked exceptions, rollbackFor, noRollbackFor
+- Read-only transactions, timeouts, transaction synchronization and transaction events
+- Multiple transaction managers, JTA/distributed transaction caveats
+- Testing transactions, test rollback and integration with connection pooling
 
 ## Practical labs
-1. Build a notification service with constructor injection and two implementations.
-2. Use @Configuration and @Bean, then replace them with component scanning and compare.
-3. Demonstrate singleton versus prototype scope and observe injected prototype behaviour.
-4. Add a profile-specific DataSource configuration.
-5. Publish a domain event and test a listener.
+1. Implement a bank transfer with JdbcClient and explicit transaction boundaries.
+2. Demonstrate REQUIRED versus REQUIRES_NEW with nested service calls.
+3. Write an integration test proving rollback on a business exception.
 
 ## Completion checklist
 - [ ] Explain the chapter without relying on memorized definitions.

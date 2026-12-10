@@ -1,15 +1,15 @@
-# Chapter 01 — Spring Framework Core and IoC Container
+# Chapter 04 — Spring MVC and REST APIs
 
-**Stage:** Core framework  
+**Stage:** Web  
 **Prerequisites:** Complete the previous roadmap stages unless a topic is explicitly optional.
 
-Master the IoC container, bean creation and lifecycle, dependency injection, configuration metadata, application contexts, events, resources, conversion, validation, and SpEL.
+Understand the servlet-based request lifecycle, DispatcherServlet, controllers, handler mappings, argument resolution, message converters, REST API design, and error handling.
 
 ## Learning objectives
-- [ ] Explain IoC, DI, BeanFactory, ApplicationContext, and the bean-definition model.
-- [ ] Configure beans using component scanning, stereotypes, Java configuration, and explicit bean methods.
-- [ ] Reason about constructors, qualifiers, primary candidates, optional dependencies, scopes, and lifecycle callbacks.
-- [ ] Use environment properties, profiles, events, resources, type conversion, validation, and SpEL responsibly.
+- [ ] Trace an HTTP request through the DispatcherServlet and MVC infrastructure.
+- [ ] Design REST endpoints using DTOs, validation, status codes, pagination, and content negotiation.
+- [ ] Implement controller advice and consistent error representations.
+- [ ] Test MVC endpoints independently and in full application contexts.
 
 ## Study order
 1. Read [theory](theory.md).
@@ -24,26 +24,23 @@ Master the IoC container, bean creation and lifecycle, dependency injection, con
 Read the [deep dive](deep-dive.md) for DispatcherServlet request flow, validation boundaries, HTTP semantics, and error contracts.
 
 ## Topic map
-- IoC and dependency injection: constructor, setter, and field injection trade-offs
-- BeanFactory, ApplicationContext, BeanDefinition, BeanFactoryPostProcessor, BeanPostProcessor
-- Component scanning: @Component, @Service, @Repository, @Controller, @Configuration
-- Java config: @Configuration, @Bean, @Import, @ImportResource, conditional registration
-- Dependency resolution: constructor selection, @Primary, @Qualifier, ObjectProvider, Optional, collections
-- Bean scopes: singleton, prototype, request, session, application, websocket, custom scopes
-- Lifecycle: instantiation, dependency population, aware callbacks, post-processors, init, destruction
-- Circular dependencies, lazy initialization, FactoryBean, scoped proxies
-- Environment, PropertySource, @Value, @ConfigurationProperties, profiles
-- Application events, listeners, publication ordering, asynchronous listeners
-- Resource abstraction, ResourceLoader, i18n MessageSource
-- Type conversion, Formatter, DataBinder, validation, SpEL
-- ApplicationContext hierarchy and startup/shutdown events
+- Servlet stack, DispatcherServlet, HandlerMapping, HandlerAdapter, ViewResolver
+- @Controller, @RestController, @RequestMapping, composed mapping annotations
+- Path variables, request parameters, headers, cookies, request bodies, model attributes
+- HandlerMethodArgumentResolver and HttpMessageConverter concepts
+- Jackson JSON mapping, content negotiation, consumes/produces
+- DTO design, input validation, binding errors and method validation
+- Exception handling: @ExceptionHandler, @ControllerAdvice, ProblemDetail
+- REST semantics: safe/idempotent methods, status codes, resource naming, pagination
+- CORS, caching headers, ETags, conditional requests, API versioning
+- File upload/download, streaming responses, async request processing
+- MockMvc and MVC slice tests
 
 ## Practical labs
-1. Build a notification service with constructor injection and two implementations.
-2. Use @Configuration and @Bean, then replace them with component scanning and compare.
-3. Demonstrate singleton versus prototype scope and observe injected prototype behaviour.
-4. Add a profile-specific DataSource configuration.
-5. Publish a domain event and test a listener.
+1. Add list/create/get endpoints to the Order Service.
+2. Return validation errors as ProblemDetail responses.
+3. Add pagination, filtering, and sorting.
+4. Write MockMvc tests for success and failure cases.
 
 ## Completion checklist
 - [ ] Explain the chapter without relying on memorized definitions.
