@@ -64,6 +64,13 @@ spring-framework-complete/
 └── VERSION-MATRIX.md
 ```
 
+## Quality and verification
+
+- [Runnable lab index](labs/README.md) distinguishes executable starter applications from chapter lab briefs.
+- [Chapter authoring checklist](docs/chapter-authoring-checklist.md) defines what a completed chapter must contain.
+- [Security policy](SECURITY.md) documents safe use of educational examples.
+- [Latest quality review](docs/quality-review-2026-12-11.md) records findings and remaining gaps.
+
 ## Standard chapter workflow
 
 The initial curriculum provides chapter guides, theory primers, internal-working notes, lab briefs, progressive exercise prompts, question-bank starters, and interview-preparation checklists. The question files seed each topic bank; they are not yet exhaustive question-and-answer sets. Two Maven starter applications are included as runnable code. The other chapter labs are guided implementation work and should be expanded and verified as each topic is studied. A chapter is complete only after its examples and tests are implemented and verified, its exercises are completed, and scenario questions can be answered without notes.

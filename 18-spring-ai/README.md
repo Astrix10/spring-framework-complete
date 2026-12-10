@@ -19,6 +19,10 @@ Build model-connected applications with portable APIs, chat clients, prompts, em
 5. Answer the [question bank](questions/README.md) before reviewing notes.
 6. Practise the [interview preparation](interview-preparation.md) prompts aloud.
 
+## Deep dive
+
+Read the [deep dive](deep-dive.md) for RAG pipeline design, tenant isolation, prompt injection, tool authorization, and evaluation.
+
 ## Topic map
 - Spring AI architecture, dependency management BOM and provider starters
 - Model APIs: chat, text-to-image, transcription, text-to-speech, embeddings and streaming

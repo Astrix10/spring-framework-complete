@@ -3,20 +3,21 @@
 **Stage:** Integration and messaging  
 **Prerequisites:** Complete the previous roadmap stages unless a topic is explicitly optional.
 
-Build event-driven systems with Spring for Apache Kafka, Spring AMQP, Pulsar, reliable consumers, retry/DLT patterns, and idempotent processing.
+Build event-driven systems with Spring for Apache Kafka, Spring AMQP, and Pulsar integrations, including reliable consumers, retry/DLT patterns, and idempotent processing.
 
 ## Learning objectives
 - [ ] Choose queue versus log-based messaging for a use case.
 - [ ] Build producers and consumers with error handling, transactions, and observability.
 - [ ] Explain delivery semantics, ordering, partitioning, offsets, acknowledgements, and idempotency.
 - [ ] Design outbox, inbox, retry, and dead-letter strategies.
+- [ ] Distinguish Spring broker projects from Boot-specific auto-configuration and migration paths.
 
 ## Study order
 1. Read [theory](theory.md).
-2. Trace the relevant [internal workings](internal-working.md).
-3. Run and modify the [examples and labs](examples/README.md).
-4. Attempt the [exercises](exercises/questions.md).
-5. Answer the [question bank](questions/README.md) before reviewing notes.
+2. Review the [Boot 4.2 Pulsar integration note](boot-4-pulsar-note.md).
+3. Trace the relevant [internal workings](internal-working.md).
+4. Run and modify the [examples and labs](examples/README.md).
+5. Attempt the [exercises](exercises/questions.md).
 6. Practise the [interview preparation](interview-preparation.md) prompts aloud.
 
 ## Topic map
@@ -37,6 +38,7 @@ Build event-driven systems with Spring for Apache Kafka, Spring AMQP, Pulsar, re
 2. Add bounded retries and a dead-letter topic.
 3. Implement an outbox table and publisher relay.
 4. Build a RabbitMQ routing example with direct and topic exchanges.
+5. Add a Pulsar lab only after pinning a Boot-compatible `pulsar-spring` integration and broker version.
 
 ## Completion checklist
 - [ ] Explain the chapter without relying on memorized definitions.

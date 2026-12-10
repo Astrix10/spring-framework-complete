@@ -19,6 +19,10 @@ Build production-oriented applications with starters, auto-configuration, config
 5. Answer the [question bank](questions/README.md) before reviewing notes.
 6. Practise the [interview preparation](interview-preparation.md) prompts aloud.
 
+## Deep dive
+
+Read the [deep dive](deep-dive.md) for Application startup, conditional auto-configuration, configuration precedence, and Actuator safety.
+
 ## Topic map
 - Spring Initializr, @SpringBootApplication, SpringApplication, application startup
 - Starter dependencies, dependency management, BOMs, auto-configuration imports

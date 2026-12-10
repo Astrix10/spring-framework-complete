@@ -19,6 +19,10 @@ Build authentication, authorization, secure sessions, API security, OAuth2/OIDC 
 5. Answer the [question bank](questions/README.md) before reviewing notes.
 6. Practise the [interview preparation](interview-preparation.md) prompts aloud.
 
+## Deep dive
+
+Read the [deep dive](deep-dive.md) for Filter-chain execution, JWT validation, CSRF versus CORS, and authorization testing.
+
 ## Topic map
 - SecurityFilterChain, DelegatingFilterProxy, filter ordering and SecurityContext
 - Authentication, AuthenticationManager, ProviderManager, AuthenticationProvider

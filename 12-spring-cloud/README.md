@@ -19,6 +19,10 @@ Build resilient microservices with centralized configuration, discovery, routing
 5. Answer the [question bank](questions/README.md) before reviewing notes.
 6. Practise the [interview preparation](interview-preparation.md) prompts aloud.
 
+## Deep dive
+
+Read the [deep dive](deep-dive.md) for Release-train compatibility, retry budgets, partial failure, and distributed consistency.
+
 ## Topic map
 - Release trains, Spring Cloud BOM and Boot compatibility mapping
 - Spring Cloud Config Server/Client, repositories, refresh and encryption considerations

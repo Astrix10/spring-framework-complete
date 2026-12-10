@@ -19,6 +19,10 @@ Master entity mapping, repository abstractions, query derivation, JPQL, specific
 5. Answer the [question bank](questions/README.md) before reviewing notes.
 6. Practise the [interview preparation](interview-preparation.md) prompts aloud.
 
+## Deep dive
+
+Read the [deep dive](deep-dive.md) for Persistence-context states, dirty checking, N+1, relationship ownership, and concurrency.
+
 ## Topic map
 - JPA versus Hibernate versus Spring Data JPA responsibilities
 - EntityManager, persistence context, managed/detached/transient/removed states

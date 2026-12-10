@@ -4,32 +4,47 @@
 
 ## Learning baseline
 
-| Component | Baseline observed | Compatibility note |
+| Component | Baseline | Compatibility note |
 |---|---:|---|
-| Java | 21 | Recommended learning JDK for this repository. |
-| Spring Boot | 4.2.0 | Official requirements say Java 17+ and Spring Framework 7.1.0+. |
-| Spring Framework | 7.1.0 | Framework reference lists 7.1.0 as a stable line. |
-| Spring Cloud | 2026.0.0 | Official train reference lists Spring Boot 4.2.0 as supported. |
-| Spring AI | 2.1.0 | Spring AI 2.1.x requires Spring Boot 4.2.x and Java 17+. |
-| Spring Data | 2026.1.x train | Let Spring Boot dependency management select compatible module versions; do not pin an individual module without checking the matrix. |
-| Spring Security | 7.2.x line | Use Boot dependency management unless a documented override is required. |
-| Spring Batch | 6.1.x line | Verify Boot-managed version and migration notes when upgrading. |
+| Java | 21 | Recommended learning JDK. |
+| Spring Boot | 4.2.0 | Requires Java 17+ and Spring Framework 7.1.0+. |
+| Spring Framework | 7.1.0 | Selected by Boot 4.2.0 dependency management. |
+| Spring Cloud | 2026.0.0 | Official train reference lists Boot 4.2.0 as supported. |
+| Spring AI | 2.1.0 | Spring AI 2.1.x requires Java 17+ and Boot 4.2.x. |
+| Spring Data | 2026.1.0 | Managed by Spring Boot 4.2.0. |
+| Spring Security | 7.2.0 | Managed by Spring Boot 4.2.0. |
+| Spring Batch | 6.1.0 | Managed by Spring Boot 4.2.0. |
+| Spring Integration | 7.2.0 | Managed by Spring Boot 4.2.0. |
+| Spring Kafka | 4.2.0 | Managed by Spring Boot 4.2.0. |
+| Spring GraphQL | 2.1.0 | Managed by Spring Boot 4.2.0. |
+| Spring HATEOAS | 3.2.0 | Managed by Spring Boot 4.2.0. |
+| Spring REST Docs | 4.1.0 | Managed by Spring Boot 4.2.0. |
+
+The exact managed versions above are the baseline used when this repository was reviewed. Check the Boot release notes and dependency tree if the parent POM or BOM changes.
+
+## Important Boot 4.2 migration notes
+
+- Boot 4.2 deprecates legacy `RestTemplate` auto-configuration in favour of `RestClient`; prefer `RestClient` for new synchronous HTTP clients.
+- Boot 4.2 deprecates its legacy Pulsar auto-configuration and properties in favour of `pulsar-spring`. Spring for Apache Pulsar remains a Spring project, but do not copy older `spring.pulsar.*` examples into a new Boot 4.2 application without checking migration guidance.
+- Boot 4 introduced modular starter changes and major dependency generations. Verify third-party integrations against Boot 4 before adding them.
 
 ## Rules
 
-1. Prefer the Spring Boot parent POM or `spring-boot-dependencies` BOM for Spring Framework, Spring Data, Security, Batch, Integration, and supporting libraries.
-2. Import `spring-cloud-dependencies` only at the release train supported by the selected Spring Boot version.
+1. Prefer the Spring Boot parent POM or `spring-boot-dependencies` BOM for Framework, Data, Security, Batch, Integration, and supporting libraries.
+2. Import `spring-cloud-dependencies` only at the release train supported by the selected Boot version.
 3. Import the `spring-ai-bom` for the selected Spring AI release. Verify its required Boot line before adding AI starters.
-4. Do not copy versions from unrelated blog posts or combine random release trains.
+4. Do not combine release trains based on blog-post version numbers.
 5. Spring Framework 6 / Boot 3 examples may use different APIs or dependency names from Framework 7 / Boot 4. Label the target line in every example.
-6. Spring Cloud OpenFeign and other integrations must be checked against their current support and maintenance status before choosing them for a new production service.
-7. Record the exact JDK, build tool, database, container, and module versions in each runnable lab.
+6. Check each third-party integration's Boot compatibility and maintenance state before choosing it for a new production service.
+7. Record exact JDK, build tool, database, broker, container, and module versions in each runnable lab.
 
 ## Official compatibility sources
 
-- [Spring Boot System Requirements](https://docs.spring.io/spring-boot/system-requirements.html)
-- [Spring Cloud Release Train Reference](https://docs.spring.io/spring-cloud-release/reference/index.html)
-- [Spring AI Project Setup](https://docs.spring.io/spring-ai/reference/getting-started.html)
-- [Spring AI Modules and Starters](https://docs.spring.io/spring-ai/reference/2.1-SNAPSHOT/reference/modules.html)
+- [Spring Boot 4.2 System Requirements](https://docs.spring.io/spring-boot/system-requirements.html)
+- [Spring Boot 4.2 Release Notes](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.2-Release-Notes)
+- [Spring Boot Deprecated API List](https://docs.spring.io/spring-boot/api/java/deprecated-list.html)
+- [Spring Cloud Release Train Reference](https://docs.spring.io/spring-cloud-release/reference/)
+- [Spring AI 2.1 Project Setup](https://docs.spring.io/spring-ai/reference/2.1-SNAPSHOT/get-started/project-setup.html) — use the stable 2.1.0 release, not snapshot artifacts.
+- [Spring AI OpenAI Chat](https://docs.spring.io/spring-ai/reference/api/chat/openai-chat.html)
 - [Spring Framework Reference](https://docs.spring.io/spring-framework/reference/)
 - [Spring Projects and Release Calendar](https://spring.io/projects)

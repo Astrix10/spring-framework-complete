@@ -19,6 +19,10 @@ Master the IoC container, bean creation and lifecycle, dependency injection, con
 5. Answer the [question bank](questions/README.md) before reviewing notes.
 6. Practise the [interview preparation](interview-preparation.md) prompts aloud.
 
+## Deep dive
+
+Read the [deep dive](deep-dive.md) for Container lifecycle, bean scopes, constructor resolution, and proxy boundaries.
+
 ## Topic map
 - IoC and dependency injection: constructor, setter, and field injection trade-offs
 - BeanFactory, ApplicationContext, BeanDefinition, BeanFactoryPostProcessor, BeanPostProcessor
