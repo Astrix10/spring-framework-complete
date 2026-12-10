@@ -24,6 +24,7 @@ jobs:
         lab:
           - order-service
           - spring-ai-quickstart
+          - spring-core-lifecycle
     defaults:
       run:
         working-directory: labs/${{ matrix.lab }}

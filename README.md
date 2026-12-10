@@ -2,7 +2,7 @@
 
 A structured learning curriculum for Spring Framework and the wider Spring ecosystem, designed to take a learner from core concepts to enterprise implementation and SDE-2/SDE-3 interview readiness.
 
-> **Learning standard:** each chapter now has a complete study package: explanatory theory, internal execution notes, Mermaid diagrams, worked code, lab walkthroughs/reference solutions, and interview model answers. Runnable Maven applications are separately identified; a documented exercise is never described as CI-verified code.
+> **Learning standard:** each chapter has explanatory theory, internal execution notes, Mermaid diagrams, worked examples, lab walkthroughs/reference solutions, and interview model answers. Runnable Maven applications are separately identified; a documented exercise is never described as CI-verified code.
 
 ## Start here
 
@@ -41,36 +41,25 @@ A structured learning curriculum for Spring Framework and the wider Spring ecosy
 
 ## Standard chapter package
 
-Every chapter folder contains:
-
-- `theory.md` — explanatory lessons and code examples.
-- `diagrams/README.md` — GitHub-rendered Mermaid flow diagrams.
-- `internal-working.md` — execution trace and debugging guide.
-- `examples/README.md` — lab walkthroughs and expected evidence.
-- `exercises/solutions.md` — reference solutions and verification checklists.
-- `questions/answers-and-explanations.md` — model answers and interview reasoning.
-- `interview-preparation.md` — verbal practice and scenario drills.
+Every chapter folder contains `theory.md`, `diagrams/README.md`, `internal-working.md`, `examples/README.md`, `exercises/solutions.md`, `questions/answers-and-explanations.md`, `interview-preparation.md`, and `STUDY-GUIDE.md`.
 
 ## Runnable labs versus documented walkthroughs
 
-The [runnable lab index](labs/README.md) lists the Maven projects that can currently be built and tested in CI. Chapter-level reference solutions explain implementation and verification, but they are not standalone executable projects unless explicitly listed there. This distinction is intentional and must remain accurate.
+The [runnable lab index](labs/README.md) lists the Maven projects built and tested by CI. Chapter-level reference solutions explain implementation and verification, but they are not standalone executable projects unless explicitly listed there.
 
 ## Technology baseline
 
-See [VERSION-MATRIX.md](VERSION-MATRIX.md) for the checked-on date, Java baseline, Spring Boot/Framework release line, and Spring Cloud/Data/Security/AI compatibility. Use the matching BOMs and official release documentation before upgrading.
+See [VERSION-MATRIX.md](VERSION-MATRIX.md) for the checked-on date, Java baseline, Spring release line, and compatibility rules. Use matching BOMs and official release documentation before upgrades.
 
 ## Quality policy
 
-A chapter is complete only when the learner can explain the mechanism, run the lab, demonstrate tests, solve exercises, answer the interview bank, and document evidence. See [the authoring and completion standard](docs/chapter-authoring-checklist.md).
+A chapter is complete only when the learner can explain the mechanism, run the lab, demonstrate tests, solve exercises, answer the interview bank, and document evidence. See [the authoring standard](docs/chapter-authoring-checklist.md) and [content rebuild report](docs/content-rebuild-report-2026-12-11.md).
 
-## Run the existing starter lab
+## Run the Spring Core lab
 
 ```bash
-cd labs/order-service
+cd labs/spring-core-lifecycle
 mvn --batch-mode verify
-mvn spring-boot:run
 ```
 
-The Order Service uses an in-memory H2 database for local learning and is not a production persistence/security baseline. See [labs/README.md](labs/README.md) for scope and commands.
-
-**Status:** all 23 chapters have a teaching package and reference walkthroughs. Only the Maven applications listed in the runnable-lab index are currently CI-verified. More chapter labs should be promoted into standalone projects with code and tests, chapter by chapter.
+For MVC/JPA practice, see [Order Service](labs/order-service/README.md). For the ChatClient quickstart, see [Spring AI lab](labs/spring-ai-quickstart/README.md).

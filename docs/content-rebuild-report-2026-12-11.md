@@ -1,43 +1,39 @@
 # Repository Content Rebuild Report
 
 **Content commit:** [1e2bcdc](https://github.com/Astrix10/spring-framework-complete/commit/1e2bcdc47029cda632c603817d6fd501cfaf44ed)  
+**Runnable Spring Core lab:** included in current main branch; CI status is tracked in Actions  
 **Scope:** all 23 curriculum chapters  
 **Branch:** `main`
 
 ## What changed
 
-Each chapter now has a consistent learning package:
+Each chapter has a consistent package: expanded theory, internal-working/debugging notes, Mermaid architecture diagrams, lab walkthroughs, exercise reference solutions, interview questions with model answers, and a study-guide entry point.
 
-| Deliverable | Coverage |
-|---|---:|
-| Expanded theory guide | 23 chapters |
-| Internal-working and debugging guide | 23 chapters |
-| Mermaid architecture/execution diagrams | 23 chapters |
-| Lab walkthroughs and expected evidence | 23 chapters |
-| Exercise reference-solution guides | 23 chapters |
-| Interview questions with model answers | 23 chapters |
-| Chapter study-guide entry points | 23 chapters |
+## Executable lab coverage
 
-The root README now links directly to the chapter study guides. The chapter quality checklist describes the required teaching, diagram, implementation, testing, and interview standards.
+The repository now includes three Maven applications:
+
+- **Spring Core Lifecycle:** constructor injection, qualifier selection, singleton/prototype scope, ObjectProvider, and application events.
+- **Order Service:** Boot, MVC, validation, Data JPA, H2, transactions, and Problem Details.
+- **Spring AI ChatClient:** ChatClient configuration and request validation.
+
+GitHub Actions verifies each project with JDK 21 and Maven. Chapter-level walkthroughs that are not in this list remain documented solutions, not independently runnable modules.
 
 ## What this means—and what it does not mean
 
-- The theory guides now explain the mental model, important abstractions, execution path, trade-offs, failure modes, code example, and testing strategy.
-- The Mermaid diagrams are rendered from Markdown in GitHub and are intended to be redrawn during revision.
-- The lab and exercise documents provide reference approaches and verification scenarios. They are **not all standalone Maven applications** and must not be described as CI-tested code.
-- The only executable Maven applications currently listed are Order Service and Spring AI ChatClient. The CI workflow verifies those two projects.
-- No chapter is marked as learner-complete by this content commit. Completion requires the evidence described in PROGRESS.md.
+- Theory guides explain the mental model, important abstractions, execution path, trade-offs, failure modes, code examples, and testing strategy.
+- Mermaid diagrams are rendered from Markdown in GitHub and should be redrawn during revision.
+- Lab/exercise documents provide reference approaches and verification scenarios. They are not automatically standalone Maven applications.
+- No chapter is marked as learner-complete by the repository content commit. Completion requires the evidence described in PROGRESS.md.
 
-## Recommended next implementation sequence
+## Next implementation sequence
 
-1. Promote the Spring Core walkthrough into a standalone Maven lab with lifecycle, scopes, qualifiers, bean post-processors, and tests.
-2. Add runnable AOP/transaction and MVC/JPA/PostgreSQL labs.
-3. Add container-backed security, messaging, and integration labs.
-4. Expand each lab's tests and run commands before marking it runnable.
-5. Review technical material against the exact Spring release line in VERSION-MATRIX.md whenever dependencies change.
+1. Promote the AOP/transaction walkthrough into a runnable lab with proxy-boundary and rollback tests.
+2. Extend MVC/JPA with PostgreSQL/Testcontainers and query-count/concurrency tests.
+3. Add Security, messaging/outbox, and Integration labs with container-backed tests.
+4. Promote remaining chapter walkthroughs to Maven modules in dependency order.
+5. Review version-sensitive content against VERSION-MATRIX.md whenever dependencies change.
 
 ## Verification
 
-- Repository tree after the content rebuild: 306 tracked files across 23 chapter folders.
-- Per-chapter counts: 23 theory guides, 23 diagram pages, 23 solution guides, 23 interview answer banks, 23 study guides.
-- GitHub Actions was triggered by the update to the lab index; its final result is linked from the repository Actions page.
+The CI matrix includes Spring Core Lifecycle, Order Service, and Spring AI ChatClient. See the current [GitHub Actions runs](https://github.com/Astrix10/spring-framework-complete/actions).
