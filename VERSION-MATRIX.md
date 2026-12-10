@@ -24,8 +24,8 @@ The exact managed versions above are the baseline used when this repository was 
 
 ## Important Boot 4.2 migration notes
 
-- Boot 4.2 deprecates legacy `RestTemplate` auto-configuration in favour of `RestClient`; prefer `RestClient` for new synchronous HTTP clients.
-- Boot 4.2 deprecates its legacy Pulsar auto-configuration and properties in favour of `pulsar-spring`. Spring for Apache Pulsar remains a Spring project, but do not copy older `spring.pulsar.*` examples into a new Boot 4.2 application without checking migration guidance.
+- Boot 4.2 deprecates legacy `RestTemplate` and `TestRestTemplate` support in favour of `RestClient` and `RestTestClient`; prefer the newer clients for new code.
+- **Pulsar has moved out of the Spring project umbrella.** Spring announced on 10 November 2026 that Spring for Apache Pulsar 2.0.8 is its final Spring release; Spring will no longer maintain the old integration. The old Boot starter remains available for Boot 4.2.0, but new maintenance and releases move to the Apache Pulsar project’s new Spring support subproject. New work should follow that project's starter, coordinates, package names, and compatibility guidance rather than assuming the old Spring-maintained starter remains the long-term choice.
 - Boot 4 introduced modular starter changes and major dependency generations. Verify third-party integrations against Boot 4 before adding them.
 
 ## Rules

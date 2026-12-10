@@ -15,6 +15,13 @@ Reviewed the default branch, 23 chapter folders, root documentation, both Maven 
 ## Verification before this review
 The previous GitHub Actions run passed Maven verification for both starter applications. The follow-up run must pass before these new changes are considered verified.
 
+## Final CI evidence
+
+- Workflow: [Maven learning labs](https://github.com/Astrix10/spring-framework-complete/actions/runs/48664720239)
+- Order Service: 5 tests passed, 0 failures/errors/skips.
+- Spring AI quickstart: 2 tests passed, 0 failures/errors/skips.
+- Both jobs used JDK 21 and completed `mvn --batch-mode --no-transfer-progress verify` successfully.
+
 ## Remaining work
 - Add dedicated runnable labs for Spring Core, AOP, MVC, WebFlux, Data JPA, Security, Cloud, Batch, Integration, Messaging, and Modulith.
 - Expand question banks with detailed answer explanations.
