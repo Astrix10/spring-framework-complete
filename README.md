@@ -66,7 +66,7 @@ spring-framework-complete/
 
 ## Standard chapter workflow
 
-Every chapter provides a learning guide, theory, internal-working notes, example/lab instructions, progressive exercises, interview questions, and an interview-preparation checklist. A chapter is complete only after you can explain it, run and modify its lab, complete its exercises, and answer scenario questions without notes.
+The initial curriculum provides chapter guides, theory primers, internal-working notes, lab briefs, progressive exercise prompts, question-bank starters, and interview-preparation checklists. The question files seed each topic bank; they are not yet exhaustive question-and-answer sets. Two Maven starter applications are included as runnable code. The other chapter labs are guided implementation work and should be expanded and verified as each topic is studied. A chapter is complete only after its examples and tests are implemented and verified, its exercises are completed, and scenario questions can be answered without notes.
 
 ## Working rules
 
@@ -101,4 +101,4 @@ For Spring AI, see [the ChatClient quickstart](labs/spring-ai-quickstart/README.
 - [Spring AI](https://docs.spring.io/spring-ai/reference/)
 - [Spring Projects directory](https://spring.io/projects)
 
-**Status:** Curriculum and starter labs initialized. Expand each lab and question bank as the corresponding chapter is studied; see [PROGRESS.md](PROGRESS.md).
+**Status:** The ecosystem curriculum, chapter study scaffolds, six project briefs, and two Maven starter applications are initialized. Chapter-specific runnable labs and full question/answer banks remain iterative learning work; see [PROGRESS.md](PROGRESS.md).
