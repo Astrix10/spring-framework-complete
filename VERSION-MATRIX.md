@@ -37,6 +37,7 @@ The exact managed versions above are the baseline used when this repository was 
 5. Spring Framework 6 / Boot 3 examples may use different APIs or dependency names from Framework 7 / Boot 4. Label the target line in every example.
 6. Check each third-party integration's Boot compatibility and maintenance state before choosing it for a new production service.
 7. Record exact JDK, build tool, database, broker, container, and module versions in each runnable lab.
+8. For Boot 4 test support, add the matching `spring-boot-starter-<technology>-test` alongside the runtime starter; the general `spring-boot-starter-test` does not contain every technology-specific test module.
 
 ## Official compatibility sources
 

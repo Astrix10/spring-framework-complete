@@ -10,6 +10,7 @@ A chapter is not complete merely because its README lists the subject.
 - [ ] Link official references for version-sensitive behaviour.
 - [ ] Provide a runnable example with exact setup and run commands.
 - [ ] Include a test that proves the behaviour being taught.
+- [ ] On Spring Boot 4, add the matching `spring-boot-starter-<technology>-test` for the starter under test.
 - [ ] Explain a failure mode and a design trade-off.
 - [ ] Add progressive exercises and detailed answer explanations.
 - [ ] Include production-security notes when data, authentication, external services, or AI tools are involved.

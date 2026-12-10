@@ -20,3 +20,8 @@ The previous GitHub Actions run passed Maven verification for both starter appli
 - Expand question banks with detailed answer explanations.
 - Add Testcontainers-backed PostgreSQL, broker, and vector-store labs where those behaviours are taught.
 - Expand the enterprise project briefs into fully implemented multi-module projects.
+
+
+## CI follow-up
+
+The first post-review CI attempt exposed a Boot 4 modular test dependency change: MockMvc support is provided by `spring-boot-starter-webmvc-test`, and `AutoConfigureMockMvc` moved to `org.springframework.boot.webmvc.test.autoconfigure`. Both lab POMs and tests have been updated accordingly. The workflow actions were also moved to current major versions. Final status is determined by the latest run linked from the repository.
