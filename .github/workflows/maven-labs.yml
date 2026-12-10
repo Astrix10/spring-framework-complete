@@ -1,0 +1,32 @@
+name: Maven learning labs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'labs/**'
+      - '.github/workflows/maven-labs.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'labs/**'
+      - '.github/workflows/maven-labs.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  order-service:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: labs/order-service
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Verify Order Service
+        run: mvn --batch-mode --no-transfer-progress verify
