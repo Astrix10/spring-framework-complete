@@ -32,3 +32,15 @@ The previous GitHub Actions run passed Maven verification for both starter appli
 ## CI follow-up
 
 The first post-review CI attempt exposed a Boot 4 modular test dependency change: MockMvc support is provided by `spring-boot-starter-webmvc-test`, and `AutoConfigureMockMvc` moved to `org.springframework.boot.webmvc.test.autoconfigure`. Both lab POMs and tests have been updated accordingly. The workflow actions were also moved to current major versions. Final status is determined by the latest run linked from the repository.
+
+
+## Repository-wide content rebuild — 11 December 2026
+
+The default branch now includes a learning package for all 23 chapters: expanded theory, execution/debugging notes, Mermaid diagrams, lab walkthroughs, reference exercise solutions, and model interview answers. See [the content rebuild report](content-rebuild-report-2026-12-11.md) and [curriculum index](curriculum-index.md).
+
+A dedicated [Spring Core Lifecycle Maven lab](../labs/spring-core-lifecycle/README.md) was added. CI run [48668061110](https://github.com/Astrix10/spring-framework-complete/actions/runs/48668061110) passed all three Maven jobs using JDK 21:
+- Spring Core Lifecycle: 4 tests passed.
+- Order Service: 5 tests passed.
+- Spring AI ChatClient: 2 tests passed.
+
+The other chapter lab walkthroughs remain documented reference solutions until they are promoted to independent Maven projects and verified in CI. This distinction is also stated in [labs/README.md](../labs/README.md).

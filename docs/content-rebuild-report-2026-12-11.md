@@ -1,7 +1,7 @@
 # Repository Content Rebuild Report
 
 **Content commit:** [1e2bcdc](https://github.com/Astrix10/spring-framework-complete/commit/1e2bcdc47029cda632c603817d6fd501cfaf44ed)  
-**Runnable Spring Core lab:** included in current main branch; CI status is tracked in Actions  
+**Runnable Spring Core lab:** CI verified on 11 December 2026  
 **Scope:** all 23 curriculum chapters  
 **Branch:** `main`
 
@@ -36,4 +36,4 @@ GitHub Actions verifies each project with JDK 21 and Maven. Chapter-level walkth
 
 ## Verification
 
-The CI matrix includes Spring Core Lifecycle, Order Service, and Spring AI ChatClient. See the current [GitHub Actions runs](https://github.com/Astrix10/spring-framework-complete/actions).
+The CI matrix includes Spring Core Lifecycle, Order Service, and Spring AI ChatClient. Workflow [run 48668061110](https://github.com/Astrix10/spring-framework-complete/actions/runs/48668061110) completed successfully on commit `f5328c0`. Spring Core Lifecycle: 4 tests passed; Order Service: 5 tests passed; Spring AI ChatClient: 2 tests passed. All three jobs reported zero failures and zero errors.
