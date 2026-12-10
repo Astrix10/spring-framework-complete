@@ -1,22 +1,33 @@
 # Spring Integration and Enterprise Integration Patterns — Interview Preparation
 
-## Answer structure
+## Five-part answer framework
 
-1. **Definition:** state what the feature is and what problem it addresses.
-2. **Mechanism:** describe the actual lifecycle, proxy, request, data, or messaging flow.
-3. **Example:** give a short realistic use case and code-level detail.
-4. **Trade-off:** name a limitation, failure mode, or alternative.
-5. **Production check:** explain how you test, monitor, and secure it.
+1. **Definition:** what problem the capability solves.
+2. **Mechanism:** actual runtime, lifecycle, request, data, or message flow.
+3. **Example:** code-level or production scenario.
+4. **Failure mode:** one realistic edge case and how to debug it.
+5. **Trade-off:** when you would choose a simpler alternative.
 
-## Questions to practise aloud
+## Core questions
 
-1. What is a MessageChannel?
-2. How does a Service Activator differ from a Transformer?
-3. When should a PublishSubscribeChannel be used?
-4. What is a message correlation identifier?
-5. How does an error channel work?
-6. What is the difference between a gateway and an adapter?
+1. **What is a MessageChannel?**
+2. **DirectChannel versus QueueChannel?**
+3. **What is an aggregator?**
+4. **Why is idempotency important in an integration flow?**
+5. **When is an external broker required?**
 
-## Scenario prompt
+Read the [model answers and explanations](questions/answers-and-explanations.md) after attempting to answer aloud without notes.
 
-Connect heterogeneous systems using channels, endpoints, routers, filters, transformers, gateways, adapters, and enterprise integration patterns. Describe how you would apply this capability in a production service. Include architecture, failure handling, tests, observability, security, and upgrade considerations.
+## Scenario drill
+
+Route transient failures through retry and permanent failures to a dead-letter/quarantine destination.
+
+Answer in this order: requirements and assumptions, architecture/sequence, data and failure boundary, tests, telemetry, and trade-offs.
+
+## Self-assessment
+
+- [ ] I can explain the core mechanism without listing annotations.
+- [ ] I can draw the flow and explain each component's responsibility.
+- [ ] I can implement the basic pattern from a blank file.
+- [ ] I can debug at least two failure modes.
+- [ ] I can justify the trade-off against an alternative.

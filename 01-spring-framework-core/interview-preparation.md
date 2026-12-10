@@ -1,26 +1,34 @@
 # Spring Framework Core and IoC Container — Interview Preparation
 
-## Answer structure
+## Five-part answer framework
 
-1. **Definition:** state what the feature is and what problem it addresses.
-2. **Mechanism:** describe the actual lifecycle, proxy, request, data, or messaging flow.
-3. **Example:** give a short realistic use case and code-level detail.
-4. **Trade-off:** name a limitation, failure mode, or alternative.
-5. **Production check:** explain how you test, monitor, and secure it.
+1. **Definition:** what problem the capability solves.
+2. **Mechanism:** actual runtime, lifecycle, request, data, or message flow.
+3. **Example:** code-level or production scenario.
+4. **Failure mode:** one realistic edge case and how to debug it.
+5. **Trade-off:** when you would choose a simpler alternative.
 
-## Questions to practise aloud
+## Core questions
 
-1. What is the difference between BeanFactory and ApplicationContext?
-2. Why is constructor injection preferred for mandatory dependencies?
-3. When does a singleton bean get created?
-4. What is the difference between BeanPostProcessor and BeanFactoryPostProcessor?
-5. How do @Primary and @Qualifier interact?
-6. Why can injecting a prototype into a singleton be surprising?
-7. How does component scanning discover beans?
-8. What are circular dependencies and why are they a design smell?
-9. What does @Lazy change?
-10. How does a Spring application profile select configuration?
+1. **What is the difference between BeanFactoryPostProcessor and BeanPostProcessor?**
+2. **When is a singleton created?**
+3. **Why is constructor injection preferred?**
+4. **What happens when two beans implement the same interface?**
+5. **Why does a prototype injected into a singleton not refresh on every call?**
+6. **How does Spring implement many annotation-driven features?**
 
-## Scenario prompt
+Read the [model answers and explanations](questions/answers-and-explanations.md) after attempting to answer aloud without notes.
 
-Master the IoC container, bean creation and lifecycle, dependency injection, configuration metadata, application contexts, events, resources, conversion, validation, and SpEL. Describe how you would apply this capability in a production service. Include architecture, failure handling, tests, observability, security, and upgrade considerations.
+## Scenario drill
+
+Inject a prototype collaborator into a singleton, demonstrate that it is reused, then use ObjectProvider for fresh lookup. Publish an OrderPlaced event and test the listener.
+
+Answer in this order: requirements and assumptions, architecture/sequence, data and failure boundary, tests, telemetry, and trade-offs.
+
+## Self-assessment
+
+- [ ] I can explain the core mechanism without listing annotations.
+- [ ] I can draw the flow and explain each component's responsibility.
+- [ ] I can implement the basic pattern from a blank file.
+- [ ] I can debug at least two failure modes.
+- [ ] I can justify the trade-off against an alternative.

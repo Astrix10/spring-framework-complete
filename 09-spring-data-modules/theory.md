@@ -1,40 +1,92 @@
-# Spring Data Modules Beyond JPA — Theory
+# Spring Data Modules Beyond JPA — Complete Theory Guide
 
-## Purpose
+> **Learning intent:** Choose persistence technologies from access patterns and consistency requirements rather than expecting every store to behave like a relational ORM.
+>
+> This guide is written as a teaching document. Read it in sequence, trace the diagram, run the examples, then attempt the labs before opening the solutions.
 
-Use Spring Data abstractions across relational, document, key-value, search, graph, and reactive data stores while respecting each store’s consistency and query model.
+## 1. Why this capability exists
 
-## Core concepts
-- Spring Data Commons: repository abstraction, paging, sorting, auditing, domain events
-- Spring Data JDBC: aggregate-oriented persistence and mapping
-- Spring Data MongoDB: documents, mapping, template, indexes, transactions and change streams
-- Spring Data Redis: key design, TTL, serialization, cache and stream support
-- Spring Data Elasticsearch: mapping, analyzers, indexing, search and aggregations
-- Spring Data Cassandra: partition keys, clustering, query-first modelling and consistency
-- Spring Data Neo4j: nodes, relationships, graph queries and mapping
-- Spring Data R2DBC: reactive repositories, mapping and transaction context
-- Spring Data REST: repository exposure, projections, events and security risks
-- Other stores: LDAP, Couchbase, KeyValue, REST and store extensions
+Spring Data provides familiar repository concepts, but the store defines the data model and guarantees. A MongoDB document, Redis key, Elasticsearch index, Cassandra partition, Neo4j graph, and R2DBC row do not have identical transaction, query, or consistency behavior.
 
-## Execution model
+The important distinction is between an API and its runtime semantics. An annotation, interface, or starter only contributes metadata or an abstraction. The framework still has to resolve configuration, choose implementations, cross execution boundaries, manage resources, and translate failures. To understand the technology deeply, ask three questions for every feature: **who owns the behavior, when does it execute, and what boundary can make it fail?**
 
-Spring Data Commons provides shared repository abstractions, while each store module supplies mapping metadata, query execution, templates, and store-specific operations. A repository method can look similar across stores while having materially different consistency, transaction, indexing, and query-cost behaviour.
+## 2. Core concepts
 
-## Design and implementation guidance
+- **Repository abstraction:** CrudRepository and PagingAndSortingRepository patterns improve consistency of application-facing code, but do not make different stores interchangeable.
+- **MongoDB:** Model documents around aggregate access patterns; use indexes and aggregation pipelines. Multi-document transactions have operational prerequisites and cost.
+- **Redis:** Design stable key namespaces, serialization, TTL, eviction, and invalidation. A cache is not automatically the source of truth.
+- **Elasticsearch:** Treat search indexes as derived data with refresh/consistency lag. Design analyzers, mappings, pagination, and reindexing strategy.
+- **Cassandra, Neo4j, and R2DBC:** Cassandra is query/partition-model driven; Neo4j models relationships; R2DBC provides reactive relational access. Choose based on workload and operational expertise.
 
-- Keep framework boundaries explicit and separate transport, application, domain, persistence, and integration responsibilities.
-- Make failure behaviour visible: timeouts, retries, transaction boundaries, validation, and error contracts must be intentional.
-- Keep configuration external and typed. Never store secrets in source control.
-- Add tests at the boundary where behaviour matters, using real infrastructure where the infrastructure itself is under test.
+## 3. Runtime / execution model
 
-## Common mistakes
+Spring Data Commons contributes repository discovery, mapping conventions, paging/sorting abstractions, and auditing integration. Each module supplies store-specific converters, templates, query derivation, and repository implementations. At runtime the repository proxy translates method calls into the selected store's operation model; query capabilities and transaction semantics remain store-specific.
 
-- Treating an annotation as magic without understanding the container, proxy, lifecycle, or execution boundary behind it.
-- Mixing dependency versions instead of using the compatible BOM or release train.
-- Putting all business logic in controllers or repository interfaces.
-- Assuming an in-memory test proves production database, broker, or cloud behaviour.
-- Logging credentials, personal data, tokens, or untrusted prompts.
+The diagram in [the chapter flow diagrams](diagrams/README.md) gives the lifecycle at a glance. Use it to explain the execution order without relying on annotation names alone.
 
-## Key takeaway
+## 4. Worked example
 
-Spring Data Commons provides shared repository abstractions, while each store module supplies mapping metadata, query execution, templates, and store-specific operations. A repository method can look similar across stores while having materially different consistency, transaction, indexing, and query-cost behaviour.
+The following example demonstrates the central pattern for this chapter. It is a focused teaching excerpt; supporting configuration, imports, domain types, and test fixtures are described in [the lab solution guide](examples/README.md) and [exercise solutions](exercises/solutions.md).
+
+```java
+@Service
+class ProductLookupService {
+    private final RedisTemplate<String, ProductSummary> redis;
+    private final ProductRepository repository;
+
+    ProductLookupService(
+            RedisTemplate<String, ProductSummary> redis,
+            ProductRepository repository) {
+        this.redis = redis;
+        this.repository = repository;
+    }
+
+    ProductSummary find(String sku) {
+        String key = "product-summary:" + sku;
+        ProductSummary cached = redis.opsForValue().get(key);
+        if (cached != null) return cached;
+
+        ProductSummary loaded = repository.findSummaryBySku(sku)
+            .orElseThrow(ProductNotFoundException::new);
+        redis.opsForValue().set(key, loaded, Duration.ofMinutes(10));
+        return loaded;
+    }
+}
+```
+
+When reading the example, identify:
+1. The entry point and the object/contract being invoked.
+2. The Spring-managed boundary (if any).
+3. The framework abstraction that owns resource or execution management.
+4. The failure that must be translated, retried, rolled back, rejected, or observed.
+5. The test that would prove the observable behavior.
+
+## 5. Design choices and trade-offs
+
+Use JPA for relational aggregate persistence, MongoDB when document-oriented access is dominant, Redis for low-latency ephemeral/cache structures, Elasticsearch for search, Cassandra for high-scale partition-oriented writes, Neo4j for graph traversals, and R2DBC when reactive relational access is genuinely needed. Validate consistency, failover, backups, and team operational skill before choosing.
+
+A good design is not the one with the most Spring annotations. It is the simplest design that meets the workload and correctness requirements while making failure behavior explicit.
+
+## 6. Failure modes to recognize
+
+- A cache key omits tenant or locale and leaks data across contexts. Include all data-isolation dimensions in keys and enforce authorization independently.
+- A Redis cache entry remains stale after an update. Define invalidation/update strategy and TTL; test concurrent update/read behavior.
+- Elasticsearch results lag behind the write model. Communicate eventual consistency and provide a read-after-write strategy if required.
+- A repository method assumes an unsupported join/query pattern. Use the store's native query/template and document the access pattern.
+
+## 7. Testing strategy
+
+Test at the boundary where the claim is made. Use a unit test for deterministic business rules; a Spring slice for framework binding/configuration; a full application test for wiring; and real infrastructure (typically Testcontainers or an equivalent controlled environment) when database, broker, or protocol semantics are part of the requirement. Include negative cases and failure paths, not only the happy path.
+
+## 8. Production checklist
+
+- [ ] Configuration is typed, validated, and externalized; secrets are not committed.
+- [ ] Timeouts, retries, resource limits, and failure semantics are explicit where relevant.
+- [ ] Logs/metrics/traces expose useful behavior without leaking payloads or credentials.
+- [ ] Tests cover success, invalid input, missing resources, concurrency/failure, and boundary conditions.
+- [ ] Dependency versions follow the repository's [version matrix](../VERSION-MATRIX.md) and official release-train compatibility.
+- [ ] The design explains its consistency, idempotency, and recovery guarantees.
+
+## 9. Self-check
+
+Without looking at the code, explain the mental model, draw the execution path, identify two failure modes, and justify one alternative design. Then answer the questions in [answers and explanations](questions/answers-and-explanations.md).

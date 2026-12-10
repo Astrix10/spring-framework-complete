@@ -1,26 +1,34 @@
 # Spring AI — Interview Preparation
 
-## Answer structure
+## Five-part answer framework
 
-1. **Definition:** state what the feature is and what problem it addresses.
-2. **Mechanism:** describe the actual lifecycle, proxy, request, data, or messaging flow.
-3. **Example:** give a short realistic use case and code-level detail.
-4. **Trade-off:** name a limitation, failure mode, or alternative.
-5. **Production check:** explain how you test, monitor, and secure it.
+1. **Definition:** what problem the capability solves.
+2. **Mechanism:** actual runtime, lifecycle, request, data, or message flow.
+3. **Example:** code-level or production scenario.
+4. **Failure mode:** one realistic edge case and how to debug it.
+5. **Trade-off:** when you would choose a simpler alternative.
 
-## Questions to practise aloud
+## Core questions
 
-1. What is ChatClient and how is it different from a provider-specific client?
-2. What is an embedding?
-3. What problem does a vector store solve?
-4. Describe the complete RAG pipeline.
-5. What is an advisor in Spring AI?
-6. How does tool calling differ from a model hallucinating an action?
-7. What is MCP and when would you use it?
-8. How should tool authorization be enforced?
-9. How do you evaluate RAG beyond checking whether the response sounds good?
-10. How do you mitigate prompt injection from retrieved documents?
+1. **What is the difference between RAG and fine-tuning?**
+2. **Why must tenant filtering happen before prompt construction?**
+3. **How do you evaluate RAG quality?**
+4. **Can an LLM tool call be trusted?**
+5. **How do you prevent prompt injection?**
+6. **Why bound agent loops?**
 
-## Scenario prompt
+Read the [model answers and explanations](questions/answers-and-explanations.md) after attempting to answer aloud without notes.
 
-Build model-connected applications with portable APIs, chat clients, prompts, embeddings, vector stores, RAG, advisors, tools, MCP, sessions, multimodal workflows, and evaluation. Describe how you would apply this capability in a production service. Include architecture, failure handling, tests, observability, security, and upgrade considerations.
+## Scenario drill
+
+Expose a read-only order-status tool and prove callers cannot access other users' orders.
+
+Answer in this order: requirements and assumptions, architecture/sequence, data and failure boundary, tests, telemetry, and trade-offs.
+
+## Self-assessment
+
+- [ ] I can explain the core mechanism without listing annotations.
+- [ ] I can draw the flow and explain each component's responsibility.
+- [ ] I can implement the basic pattern from a blank file.
+- [ ] I can debug at least two failure modes.
+- [ ] I can justify the trade-off against an alternative.

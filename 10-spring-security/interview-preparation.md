@@ -1,26 +1,33 @@
 # Spring Security — Interview Preparation
 
-## Answer structure
+## Five-part answer framework
 
-1. **Definition:** state what the feature is and what problem it addresses.
-2. **Mechanism:** describe the actual lifecycle, proxy, request, data, or messaging flow.
-3. **Example:** give a short realistic use case and code-level detail.
-4. **Trade-off:** name a limitation, failure mode, or alternative.
-5. **Production check:** explain how you test, monitor, and secure it.
+1. **Definition:** what problem the capability solves.
+2. **Mechanism:** actual runtime, lifecycle, request, data, or message flow.
+3. **Example:** code-level or production scenario.
+4. **Failure mode:** one realistic edge case and how to debug it.
+5. **Trade-off:** when you would choose a simpler alternative.
 
-## Questions to practise aloud
+## Core questions
 
-1. What is SecurityFilterChain?
-2. How do Authentication and Authorization differ?
-3. What is the role of AuthenticationProvider?
-4. What is the difference between role and authority?
-5. Why is CSRF protection often enabled for browser sessions?
-6. When is stateless session management appropriate?
-7. What is the difference between OAuth2 and OpenID Connect?
-8. What does a resource server validate in a JWT?
-9. Why should passwords be hashed with a password encoder?
-10. How do you test an endpoint protected by Spring Security?
+1. **What is the difference between 401 and 403?**
+2. **What is the role of SecurityFilterChain?**
+3. **Why validate JWT audience?**
+4. **CSRF versus CORS?**
+5. **When should CSRF be disabled?**
 
-## Scenario prompt
+Read the [model answers and explanations](questions/answers-and-explanations.md) after attempting to answer aloud without notes.
 
-Build authentication, authorization, secure sessions, API security, OAuth2/OIDC integrations, resource servers, and method-level controls. Describe how you would apply this capability in a production service. Include architecture, failure handling, tests, observability, security, and upgrade considerations.
+## Scenario drill
+
+Run a cookie-authenticated form endpoint and a bearer-token API and explain the different CSRF posture.
+
+Answer in this order: requirements and assumptions, architecture/sequence, data and failure boundary, tests, telemetry, and trade-offs.
+
+## Self-assessment
+
+- [ ] I can explain the core mechanism without listing annotations.
+- [ ] I can draw the flow and explain each component's responsibility.
+- [ ] I can implement the basic pattern from a blank file.
+- [ ] I can debug at least two failure modes.
+- [ ] I can justify the trade-off against an alternative.

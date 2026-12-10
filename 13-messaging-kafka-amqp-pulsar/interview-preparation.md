@@ -1,24 +1,33 @@
 # Messaging: Kafka, AMQP, RabbitMQ, and Pulsar — Interview Preparation
 
-## Answer structure
+## Five-part answer framework
 
-1. **Definition:** state what the feature is and what problem it addresses.
-2. **Mechanism:** describe the actual lifecycle, proxy, request, data, or messaging flow.
-3. **Example:** give a short realistic use case and code-level detail.
-4. **Trade-off:** name a limitation, failure mode, or alternative.
-5. **Production check:** explain how you test, monitor, and secure it.
+1. **Definition:** what problem the capability solves.
+2. **Mechanism:** actual runtime, lifecycle, request, data, or message flow.
+3. **Example:** code-level or production scenario.
+4. **Failure mode:** one realistic edge case and how to debug it.
+5. **Trade-off:** when you would choose a simpler alternative.
 
-## Questions to practise aloud
+## Core questions
 
-1. What is the difference between a queue and a log?
-2. How does a Kafka consumer group work?
-3. What determines ordering in Kafka?
-4. What is at-least-once delivery?
-5. Why can duplicate messages occur?
-6. What is a dead-letter queue/topic?
-7. What is the transactional outbox pattern?
-8. What is a publisher confirm in RabbitMQ?
+1. **What delivery guarantee does Kafka provide?**
+2. **Why is a consumer idempotent?**
+3. **Why use the transactional outbox?**
+4. **Kafka ordering scope?**
+5. **What belongs in a dead-letter record?**
 
-## Scenario prompt
+Read the [model answers and explanations](questions/answers-and-explanations.md) after attempting to answer aloud without notes.
 
-Build event-driven systems with Spring for Apache Kafka, Spring AMQP, Pulsar, reliable consumers, retry/DLT patterns, and idempotent processing. Describe how you would apply this capability in a production service. Include architecture, failure handling, tests, observability, security, and upgrade considerations.
+## Scenario drill
+
+Write order state and outbox event in one transaction; relay and publish.
+
+Answer in this order: requirements and assumptions, architecture/sequence, data and failure boundary, tests, telemetry, and trade-offs.
+
+## Self-assessment
+
+- [ ] I can explain the core mechanism without listing annotations.
+- [ ] I can draw the flow and explain each component's responsibility.
+- [ ] I can implement the basic pattern from a blank file.
+- [ ] I can debug at least two failure modes.
+- [ ] I can justify the trade-off against an alternative.

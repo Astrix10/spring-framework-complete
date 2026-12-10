@@ -1,26 +1,33 @@
 # Spring Boot — Interview Preparation
 
-## Answer structure
+## Five-part answer framework
 
-1. **Definition:** state what the feature is and what problem it addresses.
-2. **Mechanism:** describe the actual lifecycle, proxy, request, data, or messaging flow.
-3. **Example:** give a short realistic use case and code-level detail.
-4. **Trade-off:** name a limitation, failure mode, or alternative.
-5. **Production check:** explain how you test, monitor, and secure it.
+1. **Definition:** what problem the capability solves.
+2. **Mechanism:** actual runtime, lifecycle, request, data, or message flow.
+3. **Example:** code-level or production scenario.
+4. **Failure mode:** one realistic edge case and how to debug it.
+5. **Trade-off:** when you would choose a simpler alternative.
 
-## Questions to practise aloud
+## Core questions
 
-1. What does @SpringBootApplication combine?
-2. What is auto-configuration and how does it back off?
-3. How do starters differ from individual dependencies?
-4. What is the role of a BOM?
-5. What is the precedence of externalized configuration?
-6. How should secrets be supplied in production?
-7. Which Actuator endpoints should not be exposed publicly?
-8. What is a condition evaluation report?
-9. What is the difference between executable JAR and WAR packaging?
-10. What is Spring AOT?
+1. **How does auto-configuration decide whether to create a bean?**
+2. **How do you debug a missing auto-configured bean?**
+3. **What is the difference between @Value and @ConfigurationProperties?**
+4. **Why should Actuator endpoints be restricted?**
+5. **What is the difference between liveness and readiness?**
 
-## Scenario prompt
+Read the [model answers and explanations](questions/answers-and-explanations.md) after attempting to answer aloud without notes.
 
-Build production-oriented applications with starters, auto-configuration, configuration properties, profiles, Actuator, logging, packaging, and build-time/runtime features. Describe how you would apply this capability in a production service. Include architecture, failure handling, tests, observability, security, and upgrade considerations.
+## Scenario drill
+
+Expose health and metrics while keeping environment/configuration diagnostics protected.
+
+Answer in this order: requirements and assumptions, architecture/sequence, data and failure boundary, tests, telemetry, and trade-offs.
+
+## Self-assessment
+
+- [ ] I can explain the core mechanism without listing annotations.
+- [ ] I can draw the flow and explain each component's responsibility.
+- [ ] I can implement the basic pattern from a blank file.
+- [ ] I can debug at least two failure modes.
+- [ ] I can justify the trade-off against an alternative.

@@ -1,47 +1,91 @@
-# Spring AI — Theory
+# Spring AI — Complete Theory Guide
 
-## Purpose
+> **Learning intent:** Build model-connected systems with controlled prompts, ingestion/retrieval, tools, memory, evaluation, and security boundaries.
+>
+> This guide is written as a teaching document. Read it in sequence, trace the diagram, run the examples, then attempt the labs before opening the solutions.
 
-Build model-connected applications with portable APIs, chat clients, prompts, embeddings, vector stores, RAG, advisors, tools, MCP, sessions, multimodal workflows, and evaluation.
+## 1. Why this capability exists
 
-## Core concepts
-- Spring AI architecture, dependency management BOM and provider starters
-- Model APIs: chat, text-to-image, transcription, text-to-speech, embeddings and streaming
-- ChatClient fluent API, Prompt, system/user messages, options and response metadata
-- Prompt templates, output converters and structured output to Java types
-- Embeddings, similarity, metadata filters and vector-store abstraction
-- Vector stores: PGVector, Redis, Elasticsearch, MongoDB, Chroma, Milvus, Qdrant and more
-- Document readers, ETL ingestion, chunking, metadata, vector indexing and refresh
-- RAG retrieval, QuestionAnswerAdvisor, grounding, citations and retrieval evaluation
-- Advisors: composition, order, memory, safety and request/response transformation
-- Session memory and conversation lifecycle; review deprecation notes in older memory APIs
-- Tool calling with @Tool and function-based tools; authorization and least privilege
-- MCP clients and servers, transports, tool discovery and resource access
-- Agentic workflows, tool loops, human approval, bounded execution and state
-- Multimodal model interactions and provider-specific capabilities
-- Evaluation, guardrails, observability, tracing, token cost and latency metrics
-- Prompt injection, untrusted retrieved content, data exfiltration, PII and tenant isolation
-- Testing with deterministic model fakes, evaluation datasets and offline test suites
+An LLM call is an unreliable external dependency whose output is probabilistic and untrusted. A RAG system is not merely a vector database query: it is an ingestion, retrieval, authorization, grounding, generation, and evaluation pipeline. Tool calls are privileged application actions and must be authorized independently of model output.
 
-## Execution model
+The important distinction is between an API and its runtime semantics. An annotation, interface, or starter only contributes metadata or an abstraction. The framework still has to resolve configuration, choose implementations, cross execution boundaries, manage resources, and translate failures. To understand the technology deeply, ask three questions for every feature: **who owns the behavior, when does it execute, and what boundary can make it fail?**
 
-Spring AI offers abstractions over providers, models, vector stores, tools, and chat clients. ChatClient composes prompts and invokes a model; advisors can add context or transform requests/responses. RAG quality depends on the full pipeline—document parsing, chunking, metadata, embedding model, retrieval filters, prompt construction, and evaluation—not merely the LLM. Tool calling executes application capabilities and must be authorized like any other API.
+## 2. Core concepts
 
-## Design and implementation guidance
+- **ChatClient and model portability:** Use the fluent API and provider-specific options behind an application boundary. Keep provider credentials and model settings external.
+- **Embeddings and vector stores:** An embedding model maps text to vectors; a vector store indexes vectors plus metadata. Similarity is a retrieval signal, not proof of truth or authorization.
+- **RAG ingestion:** Parse documents, normalize, chunk, attach provenance/tenant/security metadata, embed, index, and reprocess when source content changes.
+- **Retrieval and grounding:** Apply tenant/access filters before content reaches the model, retrieve with appropriate similarity/hybrid search, rerank if necessary, and require citations to source chunks.
+- **Tools, MCP, and memory:** Allowlist tools, validate input, enforce least privilege and approval for sensitive actions. Bound agent loops and memory retention; treat tool results and retrieved data as untrusted.
 
-- Keep framework boundaries explicit and separate transport, application, domain, persistence, and integration responsibilities.
-- Make failure behaviour visible: timeouts, retries, transaction boundaries, validation, and error contracts must be intentional.
-- Keep configuration external and typed. Never store secrets in source control.
-- Add tests at the boundary where behaviour matters, using real infrastructure where the infrastructure itself is under test.
+## 3. Runtime / execution model
 
-## Common mistakes
+A request enters the application and is converted into a Prompt with system/user messages and options. ChatClient selects a model provider and receives a response or tool-call request. A tool execution loop validates tool schema, checks caller authorization/policy, executes an allowlisted function, and returns a result to the model. RAG retrieves tenant-filtered chunks, builds context, generates an answer, and attaches evidence/citations.
 
-- Treating an annotation as magic without understanding the container, proxy, lifecycle, or execution boundary behind it.
-- Mixing dependency versions instead of using the compatible BOM or release train.
-- Putting all business logic in controllers or repository interfaces.
-- Assuming an in-memory test proves production database, broker, or cloud behaviour.
-- Logging credentials, personal data, tokens, or untrusted prompts.
+The diagram in [the chapter flow diagrams](diagrams/README.md) gives the lifecycle at a glance. Use it to explain the execution order without relying on annotation names alone.
 
-## Key takeaway
+## 4. Worked example
 
-Spring AI offers abstractions over providers, models, vector stores, tools, and chat clients. ChatClient composes prompts and invokes a model; advisors can add context or transform requests/responses. RAG quality depends on the full pipeline—document parsing, chunking, metadata, embedding model, retrieval filters, prompt construction, and evaluation—not merely the LLM. Tool calling executes application capabilities and must be authorized like any other API.
+The following example demonstrates the central pattern for this chapter. It is a focused teaching excerpt; supporting configuration, imports, domain types, and test fixtures are described in [the lab solution guide](examples/README.md) and [exercise solutions](exercises/solutions.md).
+
+```java
+@RestController
+@RequestMapping("/api/assistant")
+class AssistantController {
+    private final ChatClient chatClient;
+
+    AssistantController(ChatClient.Builder builder) {
+        this.chatClient = builder.build();
+    }
+
+    @PostMapping
+    AssistantResponse ask(@Valid @RequestBody AssistantRequest request) {
+        String answer = chatClient.prompt()
+            .system("Answer only from supplied evidence. State when evidence is insufficient.")
+            .user(request.question())
+            .call()
+            .content();
+        return new AssistantResponse(answer);
+    }
+}
+
+record AssistantRequest(@NotBlank @Size(max = 4000) String question) {}
+record AssistantResponse(String answer) {}
+```
+
+When reading the example, identify:
+1. The entry point and the object/contract being invoked.
+2. The Spring-managed boundary (if any).
+3. The framework abstraction that owns resource or execution management.
+4. The failure that must be translated, retried, rolled back, rejected, or observed.
+5. The test that would prove the observable behavior.
+
+## 5. Design choices and trade-offs
+
+Start with a deterministic chat or retrieval use case before introducing agents. Choose chunking/retrieval based on an evaluation set; do not guess from one successful demo. Enforce tenant/document ACL filtering in retrieval, not in the prompt. Use approval and idempotency for side-effecting tools.
+
+A good design is not the one with the most Spring annotations. It is the simplest design that meets the workload and correctness requirements while making failure behavior explicit.
+
+## 6. Failure modes to recognize
+
+- Prompt injection is present in retrieved documents. Mark retrieved text as untrusted, isolate instructions, constrain tools, and test adversarial documents.
+- A vector query retrieves another tenant's chunk. Enforce tenant and ACL metadata filters before retrieval results enter the prompt; add isolation tests.
+- A model hallucinates a citation. Generate citations from retrieved chunk IDs and verify evidence mapping server-side.
+- An agent loops or repeats a side effect. Bound iterations/time/cost, deduplicate tool calls, and require human approval for high-impact actions.
+
+## 7. Testing strategy
+
+Test at the boundary where the claim is made. Use a unit test for deterministic business rules; a Spring slice for framework binding/configuration; a full application test for wiring; and real infrastructure (typically Testcontainers or an equivalent controlled environment) when database, broker, or protocol semantics are part of the requirement. Include negative cases and failure paths, not only the happy path.
+
+## 8. Production checklist
+
+- [ ] Configuration is typed, validated, and externalized; secrets are not committed.
+- [ ] Timeouts, retries, resource limits, and failure semantics are explicit where relevant.
+- [ ] Logs/metrics/traces expose useful behavior without leaking payloads or credentials.
+- [ ] Tests cover success, invalid input, missing resources, concurrency/failure, and boundary conditions.
+- [ ] Dependency versions follow the repository's [version matrix](../VERSION-MATRIX.md) and official release-train compatibility.
+- [ ] The design explains its consistency, idempotency, and recovery guarantees.
+
+## 9. Self-check
+
+Without looking at the code, explain the mental model, draw the execution path, identify two failure modes, and justify one alternative design. Then answer the questions in [answers and explanations](questions/answers-and-explanations.md).

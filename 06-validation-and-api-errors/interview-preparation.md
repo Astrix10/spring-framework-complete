@@ -1,22 +1,33 @@
 # Validation, Binding, and API Error Contracts — Interview Preparation
 
-## Answer structure
+## Five-part answer framework
 
-1. **Definition:** state what the feature is and what problem it addresses.
-2. **Mechanism:** describe the actual lifecycle, proxy, request, data, or messaging flow.
-3. **Example:** give a short realistic use case and code-level detail.
-4. **Trade-off:** name a limitation, failure mode, or alternative.
-5. **Production check:** explain how you test, monitor, and secure it.
+1. **Definition:** what problem the capability solves.
+2. **Mechanism:** actual runtime, lifecycle, request, data, or message flow.
+3. **Example:** code-level or production scenario.
+4. **Failure mode:** one realistic edge case and how to debug it.
+5. **Trade-off:** when you would choose a simpler alternative.
 
-## Questions to practise aloud
+## Core questions
 
-1. What is the difference between @Valid and @Validated?
-2. Where should business invariants be enforced?
-3. How do you validate a collection of nested objects?
-4. What is a validation group?
-5. Why should exception responses avoid stack traces?
-6. How do you model field-level validation errors?
+1. **Why validate at both controller and domain layers?**
+2. **What does @Valid do for nested objects?**
+3. **When is a class-level validator useful?**
+4. **What belongs in a ProblemDetail response?**
+5. **Why are database constraints still needed?**
 
-## Scenario prompt
+Read the [model answers and explanations](questions/answers-and-explanations.md) after attempting to answer aloud without notes.
 
-Build safe API boundaries with Jakarta Bean Validation, Spring validation, binding rules, structured error responses, and input normalization. Describe how you would apply this capability in a production service. Include architecture, failure handling, tests, observability, security, and upgrade considerations.
+## Scenario drill
+
+Convert validation, missing-resource, and state-conflict exceptions into the same envelope/ProblemDetail style.
+
+Answer in this order: requirements and assumptions, architecture/sequence, data and failure boundary, tests, telemetry, and trade-offs.
+
+## Self-assessment
+
+- [ ] I can explain the core mechanism without listing annotations.
+- [ ] I can draw the flow and explain each component's responsibility.
+- [ ] I can implement the basic pattern from a blank file.
+- [ ] I can debug at least two failure modes.
+- [ ] I can justify the trade-off against an alternative.

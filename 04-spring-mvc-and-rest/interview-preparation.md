@@ -1,26 +1,33 @@
 # Spring MVC and REST APIs — Interview Preparation
 
-## Answer structure
+## Five-part answer framework
 
-1. **Definition:** state what the feature is and what problem it addresses.
-2. **Mechanism:** describe the actual lifecycle, proxy, request, data, or messaging flow.
-3. **Example:** give a short realistic use case and code-level detail.
-4. **Trade-off:** name a limitation, failure mode, or alternative.
-5. **Production check:** explain how you test, monitor, and secure it.
+1. **Definition:** what problem the capability solves.
+2. **Mechanism:** actual runtime, lifecycle, request, data, or message flow.
+3. **Example:** code-level or production scenario.
+4. **Failure mode:** one realistic edge case and how to debug it.
+5. **Trade-off:** when you would choose a simpler alternative.
 
-## Questions to practise aloud
+## Core questions
 
-1. What is the role of DispatcherServlet?
-2. What happens between HandlerMapping and controller invocation?
-3. What is the difference between @Controller and @RestController?
-4. How does @RequestBody work?
-5. What is HttpMessageConverter?
-6. How do @ControllerAdvice and @ExceptionHandler interact?
-7. When should an API return 201, 202, 204, 400, 404, or 409?
-8. What makes an HTTP method idempotent?
-9. How do you test a controller without starting the full server?
-10. How should pagination be represented in a REST API?
+1. **What happens after DispatcherServlet receives a request?**
+2. **What is the difference between @Controller and @RestController?**
+3. **How does @RequestBody become a Java object?**
+4. **When should an API return 201 versus 202?**
+5. **How do you test a controller without booting the full application?**
 
-## Scenario prompt
+Read the [model answers and explanations](questions/answers-and-explanations.md) after attempting to answer aloud without notes.
 
-Understand the servlet-based request lifecycle, DispatcherServlet, controllers, handler mappings, argument resolution, message converters, REST API design, and error handling. Describe how you would apply this capability in a production service. Include architecture, failure handling, tests, observability, security, and upgrade considerations.
+## Scenario drill
+
+Add bounded page size, sort allowlist, and optional status filter.
+
+Answer in this order: requirements and assumptions, architecture/sequence, data and failure boundary, tests, telemetry, and trade-offs.
+
+## Self-assessment
+
+- [ ] I can explain the core mechanism without listing annotations.
+- [ ] I can draw the flow and explain each component's responsibility.
+- [ ] I can implement the basic pattern from a blank file.
+- [ ] I can debug at least two failure modes.
+- [ ] I can justify the trade-off against an alternative.

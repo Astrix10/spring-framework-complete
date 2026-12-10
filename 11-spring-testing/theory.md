@@ -1,41 +1,88 @@
-# Testing Spring Applications — Theory
+# Testing Spring Applications — Complete Theory Guide
 
-## Purpose
+> **Learning intent:** Choose the smallest test boundary that proves a behavior, then use integration/contract/container tests for real infrastructure semantics.
+>
+> This guide is written as a teaching document. Read it in sequence, trace the diagram, run the examples, then attempt the labs before opening the solutions.
 
-Create fast unit, slice, integration, persistence, security, reactive, contract, and container-backed tests with useful test boundaries.
+## 1. Why this capability exists
 
-## Core concepts
-- JUnit Jupiter, Mockito, AssertJ, test fixture and test data patterns
-- Spring TestContext Framework and application-context caching
-- @SpringBootTest, @WebMvcTest, @DataJpaTest, @JsonTest and custom slices
-- MockMvc, WebTestClient, WebClient test support and StepVerifier
-- @MockitoBean / test bean overrides, @DynamicPropertySource and profiles
-- Repository tests, TestEntityManager, SQL scripts and transaction rollback
-- Testcontainers for PostgreSQL, Kafka, Redis and other external dependencies
-- Security tests, @WithMockUser, JWT and CSRF test helpers
-- Messaging tests, asynchronous assertions and deterministic clocks
-- Spring Cloud Contract, consumer-driven contract tests and WireMock
-- Coverage, mutation testing, flaky tests and CI quality gates
+A test is useful when its scope matches the claim it makes. A mocked repository test proves service logic against a fake contract; it does not prove JPA mappings. A slice test proves selected Spring infrastructure; it does not prove production database behavior. A container-backed test is appropriate when the real engine matters.
 
-## Execution model
+The important distinction is between an API and its runtime semantics. An annotation, interface, or starter only contributes metadata or an abstraction. The framework still has to resolve configuration, choose implementations, cross execution boundaries, manage resources, and translate failures. To understand the technology deeply, ask three questions for every feature: **who owns the behavior, when does it execute, and what boundary can make it fail?**
 
-The TestContext framework caches ApplicationContexts using a key derived from test configuration. Context reuse improves speed but makes mutable static test state and careless context customizers dangerous. A slice loads only a selected part of the application; integration tests should exercise real infrastructure boundaries when those boundaries are the subject of the test.
+## 2. Core concepts
 
-## Design and implementation guidance
+- **Unit tests:** Test pure domain/application logic quickly with fakes or mocks. Prefer state/behavior assertions over implementation-detail verification.
+- **Slice tests:** Use WebMvcTest, DataJpaTest, JsonTest, or other slices to load only relevant infrastructure. Explicitly provide or mock collaborators.
+- **Integration tests:** Use SpringBootTest when multiple layers or configuration wiring are the behavior under test. Avoid starting the entire context for every small rule.
+- **Containers and contracts:** Testcontainers verifies real database/broker behavior; contract tests verify provider/consumer assumptions without requiring every consumer in one end-to-end environment.
+- **Reliability of tests:** Control time, randomness, asynchronous waits, external calls, and data cleanup. Flaky tests often reveal hidden coupling or nondeterminism.
 
-- Keep framework boundaries explicit and separate transport, application, domain, persistence, and integration responsibilities.
-- Make failure behaviour visible: timeouts, retries, transaction boundaries, validation, and error contracts must be intentional.
-- Keep configuration external and typed. Never store secrets in source control.
-- Add tests at the boundary where behaviour matters, using real infrastructure where the infrastructure itself is under test.
+## 3. Runtime / execution model
 
-## Common mistakes
+JUnit discovers and runs tests; Spring TestContext manages application contexts and caches them based on configuration. Boot test slices create focused contexts with selected auto-configuration. MockMvc exercises MVC dispatch without a live server. Testcontainers provisions real dependencies in disposable containers; contract tests verify compatibility between independently deployed services.
 
-- Treating an annotation as magic without understanding the container, proxy, lifecycle, or execution boundary behind it.
-- Mixing dependency versions instead of using the compatible BOM or release train.
-- Putting all business logic in controllers or repository interfaces.
-- Assuming an in-memory test proves production database, broker, or cloud behaviour.
-- Logging credentials, personal data, tokens, or untrusted prompts.
+The diagram in [the chapter flow diagrams](diagrams/README.md) gives the lifecycle at a glance. Use it to explain the execution order without relying on annotation names alone.
 
-## Key takeaway
+## 4. Worked example
 
-The TestContext framework caches ApplicationContexts using a key derived from test configuration. Context reuse improves speed but makes mutable static test state and careless context customizers dangerous. A slice loads only a selected part of the application; integration tests should exercise real infrastructure boundaries when those boundaries are the subject of the test.
+The following example demonstrates the central pattern for this chapter. It is a focused teaching excerpt; supporting configuration, imports, domain types, and test fixtures are described in [the lab solution guide](examples/README.md) and [exercise solutions](exercises/solutions.md).
+
+```java
+@WebMvcTest(OrderController.class)
+class OrderControllerTests {
+    @Autowired MockMvc mvc;
+    @MockitoBean OrderApplicationService service;
+
+    @Test
+    void returnsCreatedAndLocation() throws Exception {
+        given(service.create(any()))
+            .willReturn(new OrderResponse(42L, "PENDING"));
+
+        mvc.perform(post("/api/orders")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                    {"customerId":"C-1","lines":[{"sku":"SKU-1","quantity":1}]}
+                    """))
+            .andExpect(status().isCreated())
+            .andExpect(header().string("Location", "/api/orders/42"));
+    }
+}
+```
+
+When reading the example, identify:
+1. The entry point and the object/contract being invoked.
+2. The Spring-managed boundary (if any).
+3. The framework abstraction that owns resource or execution management.
+4. The failure that must be translated, retried, rolled back, rejected, or observed.
+5. The test that would prove the observable behavior.
+
+## 5. Design choices and trade-offs
+
+Use unit tests for rules, slice tests for framework boundaries, full context tests for wiring, Testcontainers for real database/broker semantics, and contract tests for service compatibility. Keep most tests fast but do not replace infrastructure tests with H2 or mocks when the real behavior is the subject.
+
+A good design is not the one with the most Spring annotations. It is the simplest design that meets the workload and correctness requirements while making failure behavior explicit.
+
+## 6. Failure modes to recognize
+
+- A test only asserts that a mock was called, not the observable contract. Assert returned state, HTTP response, or persisted effects.
+- A full Boot context makes a tiny test slow and brittle. Use a slice or unit test when full wiring is not required.
+- A test passes against H2 but fails on PostgreSQL. Use Testcontainers with the production database engine for dialect/locking/index behavior.
+- Async tests sleep for arbitrary durations. Use eventual assertions with bounded deadlines or controllable schedulers/clocks.
+
+## 7. Testing strategy
+
+Test at the boundary where the claim is made. Use a unit test for deterministic business rules; a Spring slice for framework binding/configuration; a full application test for wiring; and real infrastructure (typically Testcontainers or an equivalent controlled environment) when database, broker, or protocol semantics are part of the requirement. Include negative cases and failure paths, not only the happy path.
+
+## 8. Production checklist
+
+- [ ] Configuration is typed, validated, and externalized; secrets are not committed.
+- [ ] Timeouts, retries, resource limits, and failure semantics are explicit where relevant.
+- [ ] Logs/metrics/traces expose useful behavior without leaking payloads or credentials.
+- [ ] Tests cover success, invalid input, missing resources, concurrency/failure, and boundary conditions.
+- [ ] Dependency versions follow the repository's [version matrix](../VERSION-MATRIX.md) and official release-train compatibility.
+- [ ] The design explains its consistency, idempotency, and recovery guarantees.
+
+## 9. Self-check
+
+Without looking at the code, explain the mental model, draw the execution path, identify two failure modes, and justify one alternative design. Then answer the questions in [answers and explanations](questions/answers-and-explanations.md).

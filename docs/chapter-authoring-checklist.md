@@ -1,40 +1,28 @@
-# Chapter Authoring and Completion Checklist
+# Chapter Authoring and Completion Standard
 
-A chapter is not complete merely because its README lists the subject.
+A chapter is not complete because a folder exists or a README lists the topics. It must teach, demonstrate, test, and assess the capability.
 
-## Minimum content standard
-- [ ] State prerequisites and measurable learning outcomes.
-- [ ] Explain concepts in the chapter's own words; do not replace theory with a topic list.
-- [ ] Include an execution trace, lifecycle, internal mechanism, or request/data flow.
-- [ ] Label the exact Spring Boot / Framework / Cloud / AI release line.
-- [ ] Link official references for version-sensitive behaviour.
-- [ ] Provide a runnable example with exact setup and run commands.
-- [ ] Include a test that proves the behaviour being taught.
-- [ ] On Spring Boot 4, add the matching `spring-boot-starter-<technology>-test` for the starter under test.
-- [ ] Explain a failure mode and a design trade-off.
-- [ ] Add progressive exercises and detailed answer explanations.
-- [ ] Include production-security notes when data, authentication, external services, or AI tools are involved.
+## Required package
 
-## Suggested chapter package
-```text
-chapter/
-├── README.md
-├── theory.md
-├── deep-dive.md
-├── internal-working.md
-├── examples/
-├── diagrams/
-├── questions/
-│   ├── beginner.md
-│   ├── intermediate.md
-│   ├── advanced.md
-│   ├── scenario-based.md
-│   └── answers-and-explanations.md
-├── exercises/
-│   ├── questions.md
-│   └── solutions/
-└── interview-preparation.md
-```
+- [ ] **Theory:** concept motivation, mental model, prerequisites, terminology, mechanisms, annotated code, design decisions, trade-offs, failure modes, and production implications.
+- [ ] **Diagram:** at least one lifecycle/architecture flow and one sequence or data-flow diagram in Mermaid or a maintained image format.
+- [ ] **Internal working:** execution trace, framework boundaries, resource ownership, debugging evidence, and failure catalogue.
+- [ ] **Runnable example:** source, dependencies, exact commands, expected output, and tests.
+- [ ] **Lab:** problem statement, requirements, acceptance criteria, progressive tasks, reference solution, and automated verification.
+- [ ] **Interview bank:** conceptual, implementation, debugging, and scenario questions with model answers and explanations.
+- [ ] **Version policy:** exact JDK and Spring release line, matching BOMs, and official references for version-sensitive behavior.
+- [ ] **Security/operations:** secret handling, input limits, auth boundaries, observability, timeouts, capacity, and recovery where relevant.
 
 ## Completion evidence
-Record the commit, JDK/build versions, exact command, test result, exercises completed, and remaining gaps in `PROGRESS.md`. Do not mark a chapter complete based only on reading or successful compilation.
+
+Record commit SHA, JDK/build versions, exact command, test count/result, exercises completed, and remaining gaps in PROGRESS.md. Do not mark a chapter complete based only on reading, compilation, or a green test from an unrelated module.
+
+## Educational quality review
+
+Reviewers should be able to answer yes to all of these:
+1. Could a learner understand the subject without a second tutorial open?
+2. Does the material explain why, how, and when—not merely list annotations?
+3. Can the learner reproduce the key flow from the diagram?
+4. Does every lab have a reference solution and test strategy?
+5. Are interview answers technically accurate and discuss failure modes/trade-offs?
+6. Are runnable and prose-only artifacts labelled honestly?

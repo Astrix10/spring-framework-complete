@@ -1,26 +1,33 @@
 # Spring Cloud and Distributed Systems — Interview Preparation
 
-## Answer structure
+## Five-part answer framework
 
-1. **Definition:** state what the feature is and what problem it addresses.
-2. **Mechanism:** describe the actual lifecycle, proxy, request, data, or messaging flow.
-3. **Example:** give a short realistic use case and code-level detail.
-4. **Trade-off:** name a limitation, failure mode, or alternative.
-5. **Production check:** explain how you test, monitor, and secure it.
+1. **Definition:** what problem the capability solves.
+2. **Mechanism:** actual runtime, lifecycle, request, data, or message flow.
+3. **Example:** code-level or production scenario.
+4. **Failure mode:** one realistic edge case and how to debug it.
+5. **Trade-off:** when you would choose a simpler alternative.
 
-## Questions to practise aloud
+## Core questions
 
-1. What is a Spring Cloud release train?
-2. Why should Cloud dependencies be imported through its BOM?
-3. What is the difference between service discovery and client-side load balancing?
-4. What does an API gateway do?
-5. Why is retrying every failed request dangerous?
-6. What is a circuit breaker state machine?
-7. How is Spring Cloud Stream different from using KafkaTemplate directly?
-8. What is consumer-driven contract testing?
-9. When can Kubernetes replace a separate service registry?
-10. What data consistency issues remain in microservices?
+1. **Why are retries dangerous?**
+2. **What does a circuit breaker do?**
+3. **What is the difference between discovery and load balancing?**
+4. **When should a fallback be used?**
+5. **How do you avoid retry storms?**
 
-## Scenario prompt
+Read the [model answers and explanations](questions/answers-and-explanations.md) after attempting to answer aloud without notes.
 
-Build resilient microservices with centralized configuration, discovery, routing, client-side load balancing, circuit breakers, messaging, contracts, and cloud integrations. Describe how you would apply this capability in a production service. Include architecture, failure handling, tests, observability, security, and upgrade considerations.
+## Scenario drill
+
+Define producer/consumer interactions for the Order API and verify provider behavior.
+
+Answer in this order: requirements and assumptions, architecture/sequence, data and failure boundary, tests, telemetry, and trade-offs.
+
+## Self-assessment
+
+- [ ] I can explain the core mechanism without listing annotations.
+- [ ] I can draw the flow and explain each component's responsibility.
+- [ ] I can implement the basic pattern from a blank file.
+- [ ] I can debug at least two failure modes.
+- [ ] I can justify the trade-off against an alternative.

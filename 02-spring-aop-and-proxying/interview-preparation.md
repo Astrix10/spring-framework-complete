@@ -1,24 +1,33 @@
 # Spring AOP and Proxy-Based Infrastructure — Interview Preparation
 
-## Answer structure
+## Five-part answer framework
 
-1. **Definition:** state what the feature is and what problem it addresses.
-2. **Mechanism:** describe the actual lifecycle, proxy, request, data, or messaging flow.
-3. **Example:** give a short realistic use case and code-level detail.
-4. **Trade-off:** name a limitation, failure mode, or alternative.
-5. **Production check:** explain how you test, monitor, and secure it.
+1. **Definition:** what problem the capability solves.
+2. **Mechanism:** actual runtime, lifecycle, request, data, or message flow.
+3. **Example:** code-level or production scenario.
+4. **Failure mode:** one realistic edge case and how to debug it.
+5. **Trade-off:** when you would choose a simpler alternative.
 
-## Questions to practise aloud
+## Core questions
 
-1. What is a join point in Spring AOP?
-2. How is a pointcut different from advice?
-3. What does @Around advice allow that @Before does not?
-4. When does Spring use a JDK dynamic proxy?
-5. Why does self-invocation bypass proxy advice?
-6. Can a final class be subclass-proxied?
-7. How is @Transactional related to AOP?
-8. What risks come with logging method arguments in an aspect?
+1. **JDK proxy versus class-based proxy?**
+2. **Why does self-invocation bypass @Transactional?**
+3. **What is around advice responsible for?**
+4. **Can pointcut order affect correctness?**
+5. **How would you prevent sensitive data from leaking through logging aspects?**
 
-## Scenario prompt
+Read the [model answers and explanations](questions/answers-and-explanations.md) after attempting to answer aloud without notes.
 
-Understand cross-cutting concerns, proxy creation, advice, pointcuts, AspectJ annotations, proxy limitations, and the connection between AOP and transactions. Describe how you would apply this capability in a production service. Include architecture, failure handling, tests, observability, security, and upgrade considerations.
+## Scenario drill
+
+Create `outer()` calling `this.inner()` where inner is transactional or measured, then show the advice does not run.
+
+Answer in this order: requirements and assumptions, architecture/sequence, data and failure boundary, tests, telemetry, and trade-offs.
+
+## Self-assessment
+
+- [ ] I can explain the core mechanism without listing annotations.
+- [ ] I can draw the flow and explain each component's responsibility.
+- [ ] I can implement the basic pattern from a blank file.
+- [ ] I can debug at least two failure modes.
+- [ ] I can justify the trade-off against an alternative.
