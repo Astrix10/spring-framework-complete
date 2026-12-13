@@ -1,13 +1,16 @@
 # Spring Framework Core and IoC Container — Chapter Learning Package
 
-Study in this order:
+This file is retained as a compatibility entry point for existing curriculum links.
 
-1. [Complete theory](theory.md) — concept, execution model, code example, design choices, failure modes.
-2. [Architecture diagrams](diagrams/README.md) — lifecycle and sequence flows.
-3. [Internal workings](internal-working.md) — debugging and resource boundaries.
-4. [Lab walkthroughs](examples/README.md) — implementation steps and expected evidence.
-5. [Exercise solutions](exercises/solutions.md) — reference approaches and verification.
-6. [Interview answers](questions/answers-and-explanations.md) — model answers and scoring rubric.
-7. [Interview practice](interview-preparation.md) — verbal explanation and scenario drills.
+**Start with the [Chapter 01 README](README.md)** for learning objectives, the Java Core to Enterprise-style study sequence, chapter material index, SDE3/Staff engineering drills, and completion checklist.
 
-**Do not read solutions first.** Attempt each lab and question, record your reasoning, then compare it to the reference. If an exercise is not runnable, record it as a documented walkthrough rather than claiming it passed CI.
+Detailed chapter content:
+1. [Theory](theory.md)
+2. [Internal workings](internal-working.md)
+3. [Diagrams](diagrams/README.md)
+4. [Examples and labs](examples/README.md)
+5. [Exercises and solutions](exercises/solutions.md)
+6. [Interview answers](questions/answers-and-explanations.md)
+7. [Interview preparation](interview-preparation.md)
+
+Do not read solutions first. Attempt the labs and questions, record your reasoning, then compare with the reference. Only report an example as runnable when its documented command has actually been executed.
